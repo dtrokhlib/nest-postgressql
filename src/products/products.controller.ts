@@ -1,10 +1,10 @@
 import { Body, Controller, Get, Post } from '@nestjs/common';
-import type { Product } from './types/product.type.js';
+import type { CreateProductDto } from './types/createProductDto.js';
 
 @Controller('products')
 export class ProductsController {
 
-  private products: Product[] = [];
+  private products: any[] = [];
 
   @Get()
   getProducts() {
@@ -12,7 +12,7 @@ export class ProductsController {
   }
 
   @Post()
-  createProduct(@Body() body: Product) {
+  createProduct(@Body() body: CreateProductDto) {
     return this.products.push(body);
   }
 }
