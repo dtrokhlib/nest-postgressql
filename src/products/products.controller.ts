@@ -1,5 +1,5 @@
 import { Body, Controller, Get, Post } from '@nestjs/common';
-import type { CreateProductDto } from './types/createProductDto.js';
+import { CreateProductDto } from './types/createProductDto.js';
 
 @Controller('products')
 export class ProductsController {
@@ -13,6 +13,11 @@ export class ProductsController {
 
   @Post()
   createProduct(@Body() body: CreateProductDto) {
-    return this.products.push(body);
+    const newProduct = {
+      ...body,
+      id: this.products.length + 1,
+    }
+    this.products.push(newProduct);
+    return newProduct;
   }
 }
